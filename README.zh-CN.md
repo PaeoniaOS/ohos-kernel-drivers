@@ -1,28 +1,24 @@
 [English](README.md) | **简体中文**
 
-# PaeoniaOS / ohos-kernel-drivers
+# PaeoniaOS/ohos-kernel-drivers
 
-**跨芯片通用 OpenHarmony / HarmonyOS Linux 内核驱动、补丁栈与 Kconfig 片段仓（`GPL-2.0-only`）**
+跨芯片 OpenHarmony / HarmonyOS Linux 内核驱动、补丁序列与多版本 LTS Kconfig 片段（`GPL-2.0-only`）。PaeoniaOS 不是独立操作系统或发行版；本仓仅含源码、补丁与配置片段（零二进制），提交须带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
-> **社区定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS 是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源社区（并非独立操作系统）。本公开仓库仅接收纯源码、补丁与配置片段（零二进制），提交强制要求 DCO 1.1 签署（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+## 目录
 
----
-
-## 目录导航
-
-| 目录 | 职责范围 |
+| 目录 | 内容 |
 | :--- | :--- |
-| [`accesstokenid/`](accesstokenid/README.zh-CN.md) | 跨芯片通用的 OpenHarmony `accesstokenid` 内核补丁栈与多版本 Kbuild 适配。 |
-| [`ashmem/`](ashmem/README.zh-CN.md) | 面向新版 GKI 内核的跨芯片 `ashmem` 兼容补丁与树外模块源码。 |
-| [`ion-compat/`](ion-compat/README.zh-CN.md) | 面向早期 OHOS 显示/多媒体栈的通用 `ion-compat` DMA-BUF 桥接源码与 UAPI 头文件。 |
-| [`configs/`](configs/README.zh-CN.md) | 按 Linux LTS 主线分版本维护的通用 Kconfig 片段（`5.10/`、`6.6/`、`6.12/`、`6.18/`）。 |
+| [`accesstokenid/`](accesstokenid/README.zh-CN.md) | 面向 Linux 5.10 / 6.6 / 6.12 / 6.18 的 OpenHarmony `accesstokenid` 补丁序列与 Kbuild 胶水。 |
+| [`ashmem/`](ashmem/README.zh-CN.md) | 面向新版 GKI 内核的 `ashmem` 兼容补丁与树外模块源码。 |
+| [`ion-compat/`](ion-compat/README.zh-CN.md) | 面向早期 OHOS 显示/多媒体栈的 `ion-compat` DMA-BUF 桥接源码与 UAPI 头文件。 |
+| [`configs/`](configs/README.zh-CN.md) | 按 Linux LTS 分版本维护的 Kconfig 片段（`5.10/`、`6.6/`、`6.12/`、`6.18/`）。 |
 
-## 协同与防重复约定
+## 协作方式
 
-- 新增跨芯片内核驱动或向后移植前，建议先提交 [跨芯片公共模块认领防撞卡](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml)。
-- `PaeoniaOS-Devices/*-kernel` 芯片仓应直接引用本仓公共补丁与配置，避免多芯片各自维护漂移副本。
-- 外部开发者按自身节奏自主提交并完整保留原始署名与 `Signed-off-by`。
+- 新增跨芯片内核驱动或向后移植前，先提一个 [公共模块认领 RFC](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml)。
+- `PaeoniaOS-Devices/*-kernel` 芯片仓直接引用本仓驱动和配置，不各自维护分叉副本。
+- 维护者按自身节奏提交并保留原始 Git 署名与 `Signed-off-by`。
 
-## 开源许可
+## 协议
 
-采用 [GNU General Public License v2.0 only](LICENSE)（`GPL-2.0-only`）发布，所有新增 C/头文件顶部须标注 `SPDX-License-Identifier: GPL-2.0-only`。
+[GPL-2.0-only](LICENSE)。新增 C 与头文件顶部须标明 `SPDX-License-Identifier: GPL-2.0-only`。
