@@ -1,3 +1,5 @@
+# CI Scope — Verifies: [SCAFFOLD_ONLY] reusable org hygiene & DCO 1.1 gate, Markdown table column balance, and syntax checks on any .py/.sh files present.
+# CI Scope — Does NOT verify: Linux kernel compilation, Kbuild/Kconfig resolution, .ko ABI/KCFI checks, or on-device kernel boot (no source code yet).
 name: Hygiene, DCO & Syntax Gate
 
 on:
